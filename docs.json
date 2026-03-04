@@ -98,14 +98,17 @@
               "api/components/footer",
               "api/components/word-card",
               "api/components/search-box",
-              "api/components/ticker"
+              "api/components/ticker",
+              "api/components/theme-toggle",
+              "api/components/language-switcher"
             ]
           },
           {
             "group": "Utilities",
             "pages": [
               "api/utils/i18n",
-              "api/utils/slug"
+              "api/utils/slug",
+              "api/utils/category-colors"
             ]
           },
           {

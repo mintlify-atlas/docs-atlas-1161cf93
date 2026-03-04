@@ -1,0 +1,130 @@
+{
+  "projectType": "frontend",
+  "projectName": "Chapinismos",
+  "projectDescription": "An interactive glossary of Guatemalan slang words with definitions and examples, built with Astro and Tailwind CSS.",
+  "theme": "almond",
+  "primaryColor": "#62a1f7",
+  "lightColor": "#1c2c3d",
+  "darkColor": "#446c9c",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Content Management",
+            "pages": [
+              "content/adding-words",
+              "content/content-collections",
+              "content/validation-schema"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "architecture/project-structure",
+              "architecture/pages-and-routing",
+              "architecture/components",
+              "architecture/layouts"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/internationalization",
+              "features/search-functionality",
+              "features/theme-switching",
+              "features/seo-and-schemas"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/styling",
+              "customization/tailwind-configuration",
+              "customization/design-system"
+            ]
+          },
+          {
+            "group": "Development",
+            "pages": [
+              "development/local-setup",
+              "development/building-and-deployment",
+              "development/code-quality"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "contributing/getting-started",
+              "contributing/guidelines",
+              "contributing/pull-requests"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Components",
+            "pages": [
+              "api/components/header",
+              "api/components/footer",
+              "api/components/word-card",
+              "api/components/search-box",
+              "api/components/ticker"
+            ]
+          },
+          {
+            "group": "Utilities",
+            "pages": [
+              "api/utils/i18n",
+              "api/utils/slug"
+            ]
+          },
+          {
+            "group": "Content Schema",
+            "pages": [
+              "api/schema/words-schema"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Content Collections with Zod validation for word entries",
+    "Bilingual support (Spanish and English) with i18n routing",
+    "Dark/Light theme toggle with localStorage persistence",
+    "Advanced search functionality",
+    "Interactive ticker component with random words",
+    "Responsive design optimized for all devices",
+    "SEO-friendly with structured data schemas",
+    "Static site generation with Astro for optimal performance"
+  ],
+  "publicApiSurface": [
+    "Content Collections: words-es and words-en",
+    "Component: Header.astro",
+    "Component: Footer.astro",
+    "Component: WordCard.astro",
+    "Component: SearchBox.astro",
+    "Component: Ticker.astro",
+    "Component: ThemeToggle.astro",
+    "Utility: i18n (translations, getLangFromUrl, useTranslations, getLocalizedPath)",
+    "Utility: slug generation",
+    "Layout: Base.astro",
+    "Page: /[lang]/index.astro (home)",
+    "Page: /[lang]/buscar.astro (search)",
+    "Page: /[lang]/indice.astro (index)",
+    "Page: /[lang]/palabras/[slug].astro (word detail)"
+  ]
+}

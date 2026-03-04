@@ -1,0 +1,378 @@
+---
+title: Pages & Routing
+description: Understanding Astro's file-based routing with dynamic language and slug parameters
+---
+
+## Overview
+
+Chapinismos uses Astro's file-based routing system with dynamic parameters for multilingual support and word pages.
+
+## File-Based Routing
+
+Astro automatically creates routes based on files in `src/pages/`:
+
+```
+src/pages/
+├── index.astro                    → /
+├── [lang]/
+│   ├── index.astro                → /es/, /en/
+│   ├── buscar.astro               → /es/buscar/, /en/buscar/
+│   ├── indice.astro               → /es/indice/, /en/indice/
+│   └── palabras/
+│       └── [slug].astro           → /es/palabras/*, /en/palabras/*
+```
+
+## Root Redirect Page
+
+The root `index.astro` detects browser language and redirects.
+
+<CodeGroup>
+```astro src/pages/index.astro
+---
+// Disable prerendering for server-side language detection
+export const prerender = false;
+
+// Server-side language detection and redirect
+const acceptLanguage = Astro.request.headers.get("Accept-Language") || "";
+const lang = acceptLanguage.toLowerCase().includes("es") ? "es" : "en";
+
+// Use 302 (temporary) redirect for language-based routing
+return Astro.redirect(`/${lang}/`, 302);
+---
+```
+</CodeGroup>
+
+<Note>
+  This is the only page with `prerender: false` to enable server-side rendering for dynamic language detection.
+</Note>
+
+## Dynamic Language Routes
+
+Pages under `[lang]/` use the `[lang]` parameter to generate routes for both Spanish and English.
+
+### Static Path Generation
+
+Use `getStaticPaths()` to define which language routes to generate:
+
+<CodeGroup>
+```astro src/pages/[lang]/index.astro
+---
+export const prerender = true;
+
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import { useTranslations } from "../../utils/i18n";
+
+export async function getStaticPaths() {
+  return [
+    { params: { lang: "es" } },
+    { params: { lang: "en" } }
+  ];
+}
+
+const { lang } = Astro.params;
+const t = useTranslations(lang);
+
+const collectionName = lang === "es" ? "words-es" : "words-en";
+const allWords = await getCollection(collectionName);
+---
+
+<Base title={t("home.title")} lang={lang}>
+  <!-- Page content -->
+</Base>
+```
+</CodeGroup>
+
+## Double Dynamic Routes
+
+The word detail page uses both `[lang]` and `[slug]` parameters.
+
+### Path: `src/pages/[lang]/palabras/[slug].astro`
+
+Generates routes like:
+- `/es/palabras/chispa/`
+- `/en/palabras/chispa/`
+- `/es/palabras/chunche/`
+
+<CodeGroup>
+```astro src/pages/[lang]/palabras/[slug].astro
+---
+export const prerender = true;
+
+import Base from "../../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import { useTranslations } from "../../../utils/i18n";
+
+export async function getStaticPaths() {
+  const esWords = await getCollection("words-es");
+  const enWords = await getCollection("words-en");
+
+  const esPaths = esWords.map((entry) => ({
+    params: { lang: "es", slug: entry.slug },
+    props: { entry },
+  }));
+
+  const enPaths = enWords.map((entry) => ({
+    params: { lang: "en", slug: entry.slug },
+    props: { entry },
+  }));
+
+  return [...esPaths, ...enPaths];
+}
+
+const { lang } = Astro.params;
+const { entry } = Astro.props;
+const word = entry.data;
+
+const t = useTranslations(lang);
+---
+
+<Base title={`${word.word} — ${t("word.page.title")}`} lang={lang}>
+  <article>
+    <h1>{word.word}</h1>
+    <p>{word.meaning}</p>
+    <!-- More content -->
+  </article>
+</Base>
+```
+</CodeGroup>
+
+## Page Types
+
+### Homepage (`[lang]/index.astro`)
+
+<Tabs>
+  <Tab title="Purpose">
+    Main landing page with hero, search, and featured words.
+  </Tab>
+  <Tab title="Route">
+    - `/es/` (Spanish)
+    - `/en/` (English)
+  </Tab>
+  <Tab title="Data">
+    - Fetches all words from content collection
+    - Filters featured words (or random selection)
+    - Passes to FeaturedWords component
+  </Tab>
+</Tabs>
+
+### Search Page (`[lang]/buscar.astro`)
+
+<Tabs>
+  <Tab title="Purpose">
+    Client-side search interface for finding words.
+  </Tab>
+  <Tab title="Route">
+    - `/es/buscar/` (Spanish)
+    - `/en/buscar/` (English)
+  </Tab>
+  <Tab title="Data">
+    - Loads all words as JSON
+    - Client-side filtering and rendering
+    - URL query parameter support (`?q=search`)
+  </Tab>
+</Tabs>
+
+### Index Page (`[lang]/indice.astro`)
+
+<Tabs>
+  <Tab title="Purpose">
+    Alphabetical listing of all words.
+  </Tab>
+  <Tab title="Route">
+    - `/es/indice/` (Spanish)
+    - `/en/indice/` (English)
+  </Tab>
+  <Tab title="Data">
+    - Fetches and sorts all words alphabetically
+    - Groups by first letter
+    - Displays in grid layout
+  </Tab>
+</Tabs>
+
+### Word Detail Page (`[lang]/palabras/[slug].astro`)
+
+<Tabs>
+  <Tab title="Purpose">
+    Individual word definition with examples, synonyms, and related words.
+  </Tab>
+  <Tab title="Route">
+    - `/es/palabras/{slug}/` (Spanish)
+    - `/en/palabras/{slug}/` (English)
+  </Tab>
+  <Tab title="Data">
+    - Fetches specific word entry from content collection
+    - Renders markdown content if available
+    - Finds related words by category
+    - Generates SEO metadata
+  </Tab>
+</Tabs>
+
+## Accessing Route Parameters
+
+In any page component, access params via `Astro.params`:
+
+<CodeGroup>
+```astro Example
+---
+const { lang, slug } = Astro.params;
+
+// Use params to fetch data
+const collectionName = lang === "es" ? "words-es" : "words-en";
+const entry = await getEntry(collectionName, slug);
+---
+```
+</CodeGroup>
+
+## URL Construction
+
+Build URLs dynamically based on language:
+
+<CodeGroup>
+```astro Navigation Links
+---
+const { lang } = Astro.params;
+const prefix = lang === "en" ? "/en" : "/es";
+---
+
+<nav>
+  <a href={`${prefix}/`}>Home</a>
+  <a href={`${prefix}/buscar/`}>Search</a>
+  <a href={`${prefix}/indice/`}>Index</a>
+</nav>
+```
+</CodeGroup>
+
+## Prerendering Strategy
+
+<Tabs>
+  <Tab title="Static (Default)">
+    Most pages use `prerender: true` for static site generation:
+    
+    ```astro
+    ---
+    export const prerender = true;
+    ---
+    ```
+    
+    Benefits:
+    - Faster page loads
+    - Better SEO
+    - Lower hosting costs
+  </Tab>
+  
+  <Tab title="Server (SSR)">
+    Only the root redirect uses `prerender: false`:
+    
+    ```astro
+    ---
+    export const prerender = false;
+    ---
+    ```
+    
+    Used for:
+    - Language detection
+    - Dynamic redirects
+  </Tab>
+</Tabs>
+
+## i18n Configuration
+
+Astro's built-in i18n is configured in `astro.config.mjs`:
+
+<CodeGroup>
+```js astro.config.mjs
+export default defineConfig({
+  i18n: {
+    defaultLocale: "es",
+    locales: ["es", "en"],
+    routing: {
+      prefixDefaultLocale: true,  // Forces /es/ and /en/ prefixes
+      redirectToDefaultLocale: false,  // Allows custom redirect logic
+    },
+  },
+});
+```
+</CodeGroup>
+
+## Hreflang for SEO
+
+Every page includes alternate language URLs for SEO:
+
+<CodeGroup>
+```astro Page Example
+---
+const alternateUrls = {
+  es: "/es/",
+  en: "/en/",
+  xDefault: "/es/",  // Default fallback
+};
+---
+
+<Base alternateUrls={alternateUrls}>
+  <!-- Content -->
+</Base>
+```
+</CodeGroup>
+
+The Base layout renders these as `<link rel="alternate">` tags:
+
+```html
+<link rel="alternate" hreflang="es" href="https://chapinismos.org/es/" />
+<link rel="alternate" hreflang="en" href="https://chapinismos.org/en/" />
+<link rel="alternate" hreflang="x-default" href="https://chapinismos.org/es/" />
+```
+
+## Best Practices
+
+<AccordionGroup>
+  <Accordion title="Always validate language params">
+    ```astro
+    const validLangs = ["es", "en"];
+    if (!validLangs.includes(lang)) {
+      return Astro.redirect("/es/");
+    }
+    ```
+  </Accordion>
+  
+  <Accordion title="Use type-safe translations">
+    ```astro
+    import { useTranslations } from "../../utils/i18n";
+    const t = useTranslations(lang);
+    
+    <h1>{t("home.title")}</h1>
+    ```
+  </Accordion>
+  
+  <Accordion title="Build consistent URLs">
+    Always use the language prefix:
+    ```astro
+    href={`/${lang}/palabras/${slug}/`}
+    ```
+  </Accordion>
+  
+  <Accordion title="Include trailing slashes">
+    Astro config uses `trailingSlash: "always"` for consistency:
+    ```
+    /es/buscar/  ✓
+    /es/buscar   ✗
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Components" icon="cube" href="/architecture/components">
+    Learn about reusable components
+  </Card>
+  <Card title="Layouts" icon="layer-group" href="/architecture/layouts">
+    Understand page layouts
+  </Card>
+  <Card title="Content Collections" icon="book" href="/content/content-collections">
+    Work with word data
+  </Card>
+  <Card title="Internationalization" icon="language" href="/features/i18n">
+    Deep dive into i18n
+  </Card>
+</CardGroup>

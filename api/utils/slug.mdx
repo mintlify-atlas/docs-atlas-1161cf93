@@ -1,0 +1,237 @@
+---
+title: 'Slug Utilities'
+description: 'URL slug generation and normalization utilities for Chapinismos'
+---
+
+# Slug Utilities
+
+The slug utilities provide URL-safe string generation for creating SEO-friendly paths from Guatemalan words and phrases.
+
+## slugify
+
+Converts a string into a URL-safe slug by removing accents, special characters, and normalizing whitespace.
+
+```javascript
+function slugify(str: string): string
+```
+
+### Parameters
+
+<ParamField path="str" type="string" required>
+  The string to convert into a slug. Can contain accents, spaces, and special characters.
+</ParamField>
+
+### Returns
+
+<ResponseField name="slug" type="string">
+  URL-safe slug with:
+  - Accents and diacritics removed (NFD normalization)
+  - Lowercase characters only
+  - Spaces converted to hyphens
+  - Special characters removed
+  - Leading/trailing whitespace trimmed
+  - Multiple spaces collapsed to single hyphens
+</ResponseField>
+
+### Algorithm Steps
+
+1. **Normalize** - Uses Unicode NFD (Normalization Form Decomposition) to separate base characters from diacritics
+2. **Remove Diacritics** - Removes all diacritic marks using regex `/\p{Diacritic}/gu`
+3. **Lowercase** - Converts all characters to lowercase
+4. **Remove Special Characters** - Keeps only alphanumeric characters, spaces, and hyphens
+5. **Trim** - Removes leading and trailing whitespace
+6. **Collapse Spaces** - Replaces multiple spaces with single hyphens
+
+### Examples
+
+<CodeGroup>
+
+```javascript Basic Usage
+import { slugify } from '@/utils/slug';
+
+slugify('Chucho');
+// "chucho"
+
+slugify('A huevo');
+// "a-huevo"
+
+slugify('Está cabrón');
+// "esta-cabron"
+```
+
+```javascript Guatemalan Words
+import { slugify } from '@/utils/slug';
+
+// Words with accents
+slugify('Chapín');
+// "chapin"
+
+slugify('Puchica qué calor');
+// "puchica-que-calor"
+
+// Words with special characters
+slugify('¡Ala gran!');
+// "ala-gran"
+
+slugify('Güiro');
+// "guiro"
+```
+
+```javascript Edge Cases
+import { slugify } from '@/utils/slug';
+
+// Multiple spaces
+slugify('a    huevo');
+// "a-huevo"
+
+// Leading/trailing spaces
+slugify('  chucho  ');
+// "chucho"
+
+// Mixed special characters
+slugify('¿Qué onda, vos?');
+// "que-onda-vos"
+
+// Numbers preserved
+slugify('502 Guatemala');
+// "502-guatemala"
+```
+
+</CodeGroup>
+
+### Real-World Usage
+
+<CodeGroup>
+
+```astro Word Links
+---
+import { slugify } from '@/utils/slug';
+
+const words = ['Chucho', 'A huevo', 'Chapín'];
+const prefix = '/es';
+---
+
+<div>
+  {words.map(word => (
+    <a href={`${prefix}/palabras/${slugify(word)}/`}>
+      {word}
+    </a>
+  ))}
+</div>
+
+<!-- Output:
+  /es/palabras/chucho/
+  /es/palabras/a-huevo/
+  /es/palabras/chapin/
+-->
+```
+
+```javascript Dynamic Routes
+// Generate static paths for [slug].astro
+export async function getStaticPaths() {
+  const words = await getCollection('words-es');
+  
+  return words.map(word => ({
+    params: { slug: word.slug }, // Astro auto-slugifies
+    props: { word }
+  }));
+}
+
+// Or manually with slugify:
+import { slugify } from '@/utils/slug';
+
+return words.map(word => ({
+  params: { slug: slugify(word.data.word) },
+  props: { word }
+}));
+```
+
+```typescript Share Image Filename
+import { slugify } from '@/utils/slug';
+
+function generateShareImage(word: string) {
+  const slug = slugify(word);
+  const fileName = `${slug}-chapinismos.png`;
+  
+  // Example outputs:
+  // "chucho" → "chucho-chapinismos.png"
+  // "A huevo" → "a-huevo-chapinismos.png"
+  // "Está cabrón" → "esta-cabron-chapinismos.png"
+  
+  return fileName;
+}
+```
+
+```javascript Search Integration
+import { slugify } from '@/utils/slug';
+
+// Normalize search queries
+function searchWords(query, words) {
+  const normalizedQuery = slugify(query);
+  
+  return words.filter(word => 
+    slugify(word.data.word).includes(normalizedQuery)
+  );
+}
+
+// Example:
+searchWords('chucho', allWords);
+// Matches: "Chucho", "CHUCHO", "chúcho"
+```
+
+</CodeGroup>
+
+### Technical Details
+
+<AccordionGroup>
+  <Accordion title="Unicode Normalization (NFD)">
+    The function uses **NFD (Normalization Form Decomposition)** to separate base characters from combining diacritical marks.
+    
+    For example:
+    - `"á"` becomes `"a" + combining acute accent`
+    - `"ü"` becomes `"u" + combining diaeresis`
+    
+    This allows the subsequent regex to remove only the diacritical marks while preserving the base characters.
+  </Accordion>
+
+  <Accordion title="Regex Pattern Explanation">
+    The regex `/\p{Diacritic}/gu` uses:
+    - `\p{Diacritic}` - Unicode property escape matching all diacritical marks
+    - `g` - Global flag to replace all occurrences
+    - `u` - Unicode flag for full Unicode support
+    
+    The second regex `/[^a-z0-9\s-]/g` removes:
+    - Everything except lowercase letters (a-z)
+    - Digits (0-9)
+    - Whitespace (\s)
+    - Hyphens (-)
+  </Accordion>
+
+  <Accordion title="Browser Compatibility">
+    The function uses:
+    - `String.prototype.normalize()` - Supported in all modern browsers (IE11+)
+    - Unicode property escapes (`\p{}`) - Requires ES2018+
+    
+    For older environments, consider a polyfill or alternative normalization approach.
+  </Accordion>
+</AccordionGroup>
+
+### Related Functions
+
+While this is the primary slug utility, slugs are also used in:
+- `getLocalizedPath()` from `@/utils/i18n` - for adding language prefixes
+- Astro's built-in `entry.slug` - automatically generated from content collection file names
+- `setupShareImage()` from `@/utils/shareImage` - uses slugs for image filenames
+
+### Type Definition
+
+```typescript
+/**
+ * Converts a string into a URL-safe slug
+ * @param str - String to slugify
+ * @returns URL-safe slug with hyphens, lowercase, no accents
+ * @example
+ * slugify('Está cabrón') // "esta-cabron"
+ */
+export function slugify(str: string): string;
+```

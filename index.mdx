@@ -1,97 +1,306 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Welcome to Chapinismos Documentation"
+mode: "custom"
 ---
 
-## Setting up
+<div className="relative overflow-hidden bg-gradient-to-br from-[#1c2c3d] via-[#121b26] to-[#0f1117] py-20">
+  <div className="max-w-6xl mx-auto px-6 lg:px-8">
+    <div className="grid lg:grid-cols-12 gap-12 items-center">
+      <div className="lg:col-span-7">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
+          Build Your Guatemalan Slang Dictionary
+        </h1>
+        <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mb-8">
+          Learn how to create, customize, and deploy an interactive glossary of chapinismos using Astro, Tailwind CSS, and modern web technologies.
+        </p>
+        <div className="flex flex-wrap gap-4">
+          <a
+            href="/quickstart"
+            className="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-[#62a1f7] rounded-lg hover:bg-[#446c9c] transition-colors"
+          >
+            Get Started
+          </a>
+          <a
+            href="/introduction"
+            className="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white border border-white/30 bg-white/10 rounded-lg hover:bg-white/20 transition-colors"
+          >
+            View Documentation
+          </a>
+        </div>
+      </div>
+      <div className="lg:col-span-5 hidden lg:block">
+        <div className="relative">
+          <div className="absolute inset-0 bg-gradient-to-r from-[#62a1f7] to-[#446c9c] rounded-2xl blur-3xl opacity-20"></div>
+          <img
+            src="https://media.brand.dev/a405f10a-0cb6-4c66-b249-b7869cb99e7a.svg"
+            alt="Chapinismos logo"
+            className="relative w-full h-auto max-w-md mx-auto"
+            noZoom
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-Get your documentation site up and running in minutes.
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <div className="mb-12">
+    <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+      Quick Start
+    </h2>
+    <p className="text-base text-gray-600 dark:text-gray-400">
+      Get your local development environment up and running in minutes
+    </p>
+  </div>
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+  <Steps>
+    <Step title="Clone the repository">
+      Start by cloning the Chapinismos repository to your local machine:
+      
+      ```bash
+      git clone https://github.com/abisai7/diccionario-chapin.git
+      cd diccionario-chapin
+      ```
+    </Step>
+    
+    <Step title="Install dependencies">
+      Install the required dependencies using your preferred package manager:
+      
+      <CodeGroup>
+      ```bash pnpm
+      pnpm install
+      ```
+      
+      ```bash npm
+      npm install
+      ```
+      
+      ```bash yarn
+      yarn install
+      ```
+      </CodeGroup>
+    </Step>
+    
+    <Step title="Start the development server">
+      Launch the local development server and open your browser:
+      
+      ```bash
+      pnpm run dev
+      ```
+      
+      Your site will be available at [http://localhost:4321](http://localhost:4321)
+    </Step>
+    
+    <Step title="Add your first word">
+      Create a new markdown file in `src/content/words-es/` to add a Guatemalan slang word:
+      
+      ```markdown
+      ---
+      word: "Chapín"
+      meaning: "Persona originaria de Guatemala; gentilicio coloquial."
+      examples:
+        - "Me siento orgulloso de ser chapín."
+        - "Los chapines somos trabajadores."
+      category: "sustantivo"
+      region: "Guatemala"
+      ---
+      ```
+      
+      <Note>
+        Don't forget to create the English version in `src/content/words-en/` with the same filename.
+      </Note>
+    </Step>
+  </Steps>
+</div>
 
-## Make it yours
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <div className="mb-12">
+    <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+      Explore by Topic
+    </h2>
+    <p className="text-base text-gray-600 dark:text-gray-400">
+      Dive deep into specific areas of the project
+    </p>
+  </div>
 
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
-  </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
-  </Card>
+  <CardGroup cols={3}>
     <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
-  </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
-  </Card>
-</Columns>
+      title="Content Management"
+      icon="book-open"
+      href="/content/adding-words"
+    >
+      Learn how to add, validate, and organize Guatemalan slang words using Astro Content Collections.
+    </Card>
+    <Card
+      title="Architecture"
+      icon="sitemap"
+      href="/architecture/project-structure"
+    >
+      Understand the project structure, routing system, and how components work together.
+    </Card>
+    <Card
+      title="Internationalization"
+      icon="globe"
+      href="/features/internationalization"
+    >
+      Implement bilingual support with Spanish and English routing and translations.
+    </Card>
+    <Card
+      title="Theme Switching"
+      icon="moon"
+      href="/features/theme-switching"
+    >
+      Add dark and light mode support with localStorage persistence.
+    </Card>
+    <Card
+      title="Styling"
+      icon="palette"
+      href="/customization/styling"
+    >
+      Customize the design system with Tailwind CSS and CSS variables.
+    </Card>
+    <Card
+      title="Deployment"
+      icon="rocket"
+      href="/development/building-and-deployment"
+    >
+      Build and deploy your static site to Vercel, Netlify, or other platforms.
+    </Card>
+  </CardGroup>
+</div>
 
-## Create beautiful pages
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <div className="mb-12">
+    <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+      Key Features
+    </h2>
+    <p className="text-base text-gray-600 dark:text-gray-400">
+      What makes Chapinismos a modern, performant dictionary application
+    </p>
+  </div>
 
-Everything you need to create world-class documentation.
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#62a1f7] dark:hover:border-[#62a1f7] bg-white dark:bg-[#1a1d27] p-6 transition-colors">
+      <div className="flex items-start gap-4">
+        <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-[#62a1f7]/10 flex items-center justify-center">
+          <svg className="w-5 h-5 text-[#62a1f7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">Content Collections with Zod Validation</h3>
+          <p className="text-sm text-gray-600 dark:text-gray-400">Type-safe word entries with automatic schema validation using Zod and Astro Content Collections.</p>
+        </div>
+      </div>
+    </div>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+    <div className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#62a1f7] dark:hover:border-[#62a1f7] bg-white dark:bg-[#1a1d27] p-6 transition-colors">
+      <div className="flex items-start gap-4">
+        <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-[#62a1f7]/10 flex items-center justify-center">
+          <svg className="w-5 h-5 text-[#62a1f7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+        </div>
+        <div>
+          <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">Bilingual Support</h3>
+          <p className="text-sm text-gray-600 dark:text-gray-400">Full Spanish and English support with i18n routing and separate content collections for each language.</p>
+        </div>
+      </div>
+    </div>
 
-## Need inspiration?
+    <div className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#62a1f7] dark:hover:border-[#62a1f7] bg-white dark:bg-[#1a1d27] p-6 transition-colors">
+      <div className="flex items-start gap-4">
+        <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-[#62a1f7]/10 flex items-center justify-center">
+          <svg className="w-5 h-5 text-[#62a1f7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </div>
+        <div>
+          <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">Dark/Light Theme Toggle</h3>
+          <p className="text-sm text-gray-600 dark:text-gray-400">User-friendly theme switching with localStorage persistence across sessions.</p>
+        </div>
+      </div>
+    </div>
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+    <div className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#62a1f7] dark:hover:border-[#62a1f7] bg-white dark:bg-[#1a1d27] p-6 transition-colors">
+      <div className="flex items-start gap-4">
+        <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-[#62a1f7]/10 flex items-center justify-center">
+          <svg className="w-5 h-5 text-[#62a1f7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">Static Site Generation</h3>
+          <p className="text-sm text-gray-600 dark:text-gray-400">Lightning-fast performance with Astro SSG, optimized images, and zero JavaScript by default.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <div className="mb-12">
+    <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+      Component API Reference
+    </h2>
+    <p className="text-base text-gray-600 dark:text-gray-400">
+      Explore the reusable components that power the Chapinismos interface
+    </p>
+  </div>
+
+  <CardGroup cols={2}>
+    <Card
+      title="Header Component"
+      icon="rectangle-wide"
+      href="/api/components/header"
+    >
+      Navigation bar with language switcher, theme toggle, and responsive mobile menu.
+    </Card>
+    <Card
+      title="WordCard Component"
+      icon="rectangle-list"
+      href="/api/components/word-card"
+    >
+      Display word entries with definitions, examples, and metadata in a card layout.
+    </Card>
+    <Card
+      title="SearchBox Component"
+      icon="magnifying-glass"
+      href="/api/components/search-box"
+    >
+      Real-time search input with keyboard shortcuts and URL parameter handling.
+    </Card>
+    <Card
+      title="Ticker Component"
+      icon="arrow-right-arrow-left"
+      href="/api/components/ticker"
+    >
+      Animated horizontal carousel displaying random words from the dictionary.
+    </Card>
+  </CardGroup>
+</div>
+
+<div className="mt-20 mb-16 max-w-5xl mx-auto px-6">
+  <div className="rounded-2xl border border-gray-200 dark:border-[#27272a] bg-gradient-to-br from-white to-gray-50 dark:from-[#1a1d27] dark:to-[#0f1117] p-8 sm:p-12 text-center">
+    <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4">
+      Ready to Build Your Dictionary?
+    </h2>
+    <p className="text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-8">
+      Follow our comprehensive guides to create, customize, and deploy your own interactive glossary of Guatemalan slang words.
+    </p>
+    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+      <a
+        href="/quickstart"
+        className="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-[#62a1f7] rounded-lg hover:bg-[#446c9c] transition-colors"
+      >
+        Start Building Now
+      </a>
+      <a
+        href="/contributing/getting-started"
+        className="inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-[#27272a] bg-white dark:bg-[#1a1d27] rounded-lg hover:bg-gray-50 dark:hover:bg-[#242838] transition-colors"
+      >
+        Contribute to the Project
+      </a>
+    </div>
+  </div>
+</div>

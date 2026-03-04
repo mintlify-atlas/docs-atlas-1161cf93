@@ -1,0 +1,467 @@
+---
+title: Validation Schema
+description: Zod schema documentation for word validation in Chapinismos
+---
+
+Chapinismos uses [Zod](https://zod.dev/) for runtime validation of all word entries. This ensures data integrity and provides helpful error messages during development.
+
+## Schema Definition
+
+The complete schema is defined in `src/content/config.ts:3`:
+
+```typescript
+import { defineCollection, z } from "astro:content";
+
+const wordsSchema = z.object({
+  word: z.string(),
+  meaning: z.string(),
+  examples: z.array(z.string()),
+  category: z.enum([
+    "sustantivo",
+    "verbo",
+    "adjetivo",
+    "adverbio",
+    "expresión",
+    "interjección",
+    "modismo",
+    "noun",
+    "verb",
+    "adjective",
+    "adverb",
+    "expression",
+    "interjection",
+    "idiom",
+  ]),
+  region: z.string().optional(),
+  synonyms: z.array(z.string()).optional(),
+  relatedWords: z.array(z.string()).optional(),
+  featured: z.boolean().optional(),
+});
+```
+
+This schema is used by both collections:
+- `words-es` - Spanish words
+- `words-en` - English words
+
+## Field Reference
+
+### Required Fields
+
+<ParamField path="word" type="string" required>
+  The word or phrase being defined.
+  
+  **Validation:**
+  - Must be a string
+  - Cannot be empty
+  - Can include accents and special characters
+  
+  **Valid examples:**
+  ```yaml
+  word: "Patojo"
+  word: "Púchica"
+  word: "¡Aguas!"
+  ```
+  
+  **Invalid examples:**
+  ```yaml
+  word: 123           # Must be string
+  word: ""            # Cannot be empty
+  ```
+</ParamField>
+
+<ParamField path="meaning" type="string" required>
+  Complete definition of the word.
+  
+  **Validation:**
+  - Must be a string
+  - Cannot be empty
+  - Should be a clear, concise explanation
+  
+  **Valid example:**
+  ```yaml
+  meaning: "Niño o joven; persona de corta edad, usado comúnmente en Guatemala."
+  ```
+  
+  **Invalid examples:**
+  ```yaml
+  meaning: ["definition"]  # Must be string, not array
+  meaning: ""              # Cannot be empty
+  ```
+</ParamField>
+
+<ParamField path="examples" type="array<string>" required>
+  Array of usage examples showing the word in context.
+  
+  **Validation:**
+  - Must be an array
+  - Must contain at least one string
+  - Each item must be a string
+  
+  **Valid examples:**
+  ```yaml
+  examples:
+    - "El patojo de la tienda siempre me ayuda."
+    - "Cuando era patojo jugaba en la calle."
+  ```
+  
+  **Invalid examples:**
+  ```yaml
+  examples: "Just one example"    # Must be array
+  examples: []                     # Cannot be empty
+  examples:
+    - "Example one"
+    - 123                           # All items must be strings
+  ```
+</ParamField>
+
+<ParamField path="category" type="enum" required>
+  Grammatical category of the word. Must be one of the predefined values.
+  
+  **Spanish values:**
+  - `"sustantivo"` - Noun
+  - `"verbo"` - Verb
+  - `"adjetivo"` - Adjective
+  - `"adverbio"` - Adverb
+  - `"expresión"` - Expression
+  - `"interjección"` - Interjection
+  - `"modismo"` - Idiom
+  
+  **English values:**
+  - `"noun"`
+  - `"verb"`
+  - `"adjective"`
+  - `"adverb"`
+  - `"expression"`
+  - `"interjection"`
+  - `"idiom"`
+  
+  **Valid examples:**
+  ```yaml
+  category: "sustantivo"    # For Spanish collection
+  category: "noun"          # For English collection
+  category: "expresión"
+  ```
+  
+  **Invalid examples:**
+  ```yaml
+  category: "nombre"        # Not in enum
+  category: "Sustantivo"    # Case sensitive
+  category: sustantivo      # Must be quoted string
+  ```
+</ParamField>
+
+### Optional Fields
+
+<ParamField path="region" type="string">
+  Geographic region where the word is commonly used.
+  
+  **Validation:**
+  - Optional field
+  - Must be a string if provided
+  - Defaults to "Guatemala" if omitted
+  
+  **Valid examples:**
+  ```yaml
+  region: "Guatemala"
+  region: "Central America"
+  # Or omit entirely
+  ```
+  
+  **Invalid examples:**
+  ```yaml
+  region: ["Guatemala", "Honduras"]  # Must be string, not array
+  ```
+</ParamField>
+
+<ParamField path="synonyms" type="array<string>">
+  List of synonyms or similar words.
+  
+  **Validation:**
+  - Optional field
+  - Must be an array of strings if provided
+  - Can be empty array
+  
+  **Valid examples:**
+  ```yaml
+  synonyms: ["cuidado", "ojo"]
+  synonyms: ["cipote", "güiro"]
+  synonyms: []              # Empty is valid
+  # Or omit entirely
+  ```
+  
+  **Invalid examples:**
+  ```yaml
+  synonyms: "word1, word2"  # Must be array
+  synonyms:
+    - "word1"
+    - 123                    # All items must be strings
+  ```
+</ParamField>
+
+<ParamField path="relatedWords" type="array<string>">
+  List of related words that might interest the reader.
+  
+  **Validation:**
+  - Optional field
+  - Must be an array of strings if provided
+  - Can be empty array
+  
+  **Valid examples:**
+  ```yaml
+  relatedWords: ["trucha", "pilas"]
+  relatedWords: ["güiro"]
+  # Or omit entirely
+  ```
+  
+  **Invalid examples:**
+  ```yaml
+  relatedWords: trucha      # Must be array
+  ```
+</ParamField>
+
+<ParamField path="featured" type="boolean">
+  Whether to feature this word on the homepage.
+  
+  **Validation:**
+  - Optional field
+  - Must be a boolean if provided
+  - Defaults to `false` if omitted
+  
+  <Warning>
+    Only mark 6 words maximum as featured to avoid overwhelming the homepage.
+  </Warning>
+  
+  **Valid examples:**
+  ```yaml
+  featured: true
+  featured: false
+  # Or omit entirely (defaults to false)
+  ```
+  
+  **Invalid examples:**
+  ```yaml
+  featured: "true"          # Must be boolean, not string
+  featured: 1               # Must be boolean, not number
+  featured: yes             # Must be true/false
+  ```
+</ParamField>
+
+## Validation Errors
+
+When validation fails, Astro provides detailed error messages to help you fix the issue.
+
+### Common Error Examples
+
+#### Missing Required Field
+
+```bash
+**`word` is required**
+
+You did not provide the required `word` field in the frontmatter.
+
+File: src/content/words-es/example.md
+```
+
+**Fix:** Add the missing field:
+```yaml
+---
+word: "Example"
+meaning: "..."
+examples: [...]
+category: "sustantivo"
+---
+```
+
+#### Invalid Category
+
+```bash
+**Invalid enum value**
+
+Received 'nombre', expected 'sustantivo' | 'verbo' | 'adjetivo' | ...
+
+File: src/content/words-es/example.md
+```
+
+**Fix:** Use a valid category value:
+```yaml
+---
+category: "sustantivo"  # Not "nombre"
+---
+```
+
+#### Wrong Type
+
+```bash
+**Expected array, received string**
+
+File: src/content/words-es/example.md
+```
+
+**Fix:** Use array syntax:
+```yaml
+# ❌ Wrong
+examples: "Just one example"
+
+# ✅ Correct
+examples:
+  - "Just one example"
+```
+
+#### Empty Array
+
+```bash
+**Array must contain at least 1 element(s)**
+
+File: src/content/words-es/example.md
+```
+
+**Fix:** Add at least one example:
+```yaml
+# ❌ Wrong
+examples: []
+
+# ✅ Correct
+examples:
+  - "At least one example"
+```
+
+## Type Safety
+
+The Zod schema provides full TypeScript type safety:
+
+```typescript
+import type { CollectionEntry } from 'astro:content';
+
+// TypeScript infers the correct types from the schema
+type WordEntry = CollectionEntry<'words-es'>;
+
+// TypeScript knows all valid properties
+function displayWord(word: WordEntry) {
+  const title = word.data.word;              // string
+  const definition = word.data.meaning;      // string
+  const examples = word.data.examples;       // string[]
+  const category = word.data.category;       // enum type
+  const region = word.data.region;           // string | undefined
+  const featured = word.data.featured;       // boolean | undefined
+  
+  // TypeScript error - property doesn't exist
+  // const invalid = word.data.author;
+}
+```
+
+## Validation at Build Time
+
+Validation happens automatically during:
+
+1. **Development mode** (`npm run dev`)
+   - Validates when you save files
+   - Shows errors in the terminal
+   - Hot-reloads after fixing
+
+2. **Build time** (`npm run build`)
+   - Validates all content before building
+   - Build fails if validation errors exist
+   - Ensures production site has valid data
+
+<Note>
+  All validation happens at build time, not runtime. This means your production site is guaranteed to have valid data.
+</Note>
+
+## Extending the Schema
+
+To add new fields to the schema:
+
+1. Edit `src/content/config.ts:3`
+2. Add the field to the `wordsSchema` object
+3. Choose appropriate Zod validator
+4. Mark as optional with `.optional()` if needed
+
+**Example - Adding an "etymology" field:**
+
+```typescript
+const wordsSchema = z.object({
+  word: z.string(),
+  meaning: z.string(),
+  examples: z.array(z.string()),
+  category: z.enum([...]),
+  region: z.string().optional(),
+  synonyms: z.array(z.string()).optional(),
+  relatedWords: z.array(z.string()).optional(),
+  featured: z.boolean().optional(),
+  // New field
+  etymology: z.string().optional(),
+});
+```
+
+Then use it in frontmatter:
+
+```yaml
+---
+word: "Patojo"
+meaning: "Niño o joven"
+examples: [...]
+category: "sustantivo"
+etymology: "Posible origen en lenguas mayas"
+---
+```
+
+## Common Validation Patterns
+
+### Validate String Length
+
+```typescript
+word: z.string().min(1).max(100),
+meaning: z.string().min(10),
+```
+
+### Validate Array Length
+
+```typescript
+examples: z.array(z.string()).min(2).max(5),  // Require 2-5 examples
+```
+
+### Add Custom Error Messages
+
+```typescript
+word: z.string({
+  required_error: "The 'word' field is required",
+  invalid_type_error: "The 'word' must be a string",
+}),
+```
+
+### Validate URLs
+
+```typescript
+reference: z.string().url().optional(),
+```
+
+### Transform Data
+
+```typescript
+word: z.string().trim().toLowerCase(),  // Auto-lowercase
+```
+
+## Testing Validation
+
+To test if your word file is valid:
+
+1. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+2. Check the terminal for validation errors
+
+3. Or run a build:
+   ```bash
+   npm run build
+   ```
+
+If validation passes, you'll see no errors and the build completes successfully.
+
+## Related Resources
+
+- [Adding Words](/content/adding-words) - How to create valid word files
+- [Content Collections](/content/content-collections) - Querying validated data
+- [Zod Documentation](https://zod.dev/) - Learn more about Zod schemas
+- [Astro Content Collections](https://docs.astro.build/en/guides/content-collections/) - Official Astro docs

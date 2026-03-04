@@ -1,0 +1,411 @@
+---
+title: "Installation Guide"
+description: "Detailed installation instructions for setting up the Chapinismos project locally"
+---
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed on your system:
+
+### Required Software
+
+<AccordionGroup>
+  <Accordion title="Node.js 18 or higher">
+    Chapinismos requires Node.js version 18.0.0 or higher. Check your version:
+    
+    ```bash
+    node --version
+    ```
+    
+    **Installation:**
+    - **macOS:** `brew install node` or download from [nodejs.org](https://nodejs.org/)
+    - **Windows:** Download installer from [nodejs.org](https://nodejs.org/)
+    - **Linux:** Use your package manager (e.g., `apt install nodejs` or `dnf install nodejs`)
+    
+    <Tip>
+      We recommend using [nvm](https://github.com/nvm-sh/nvm) (Node Version Manager) to manage multiple Node.js versions on your system.
+    </Tip>
+  </Accordion>
+  
+  <Accordion title="Package Manager (pnpm, npm, or yarn)">
+    The project supports multiple package managers. Choose one:
+    
+    **pnpm** (Recommended - faster and more efficient):
+    ```bash
+    npm install -g pnpm
+    ```
+    
+    **npm** (Comes with Node.js):
+    ```bash
+    npm --version
+    ```
+    
+    **yarn** (Alternative):
+    ```bash
+    npm install -g yarn
+    ```
+    
+    <Info>
+      The examples in this documentation use `pnpm`, but you can substitute it with `npm` or `yarn` in any command.
+    </Info>
+  </Accordion>
+  
+  <Accordion title="Git">
+    Git is required to clone the repository and manage version control.
+    
+    ```bash
+    git --version
+    ```
+    
+    **Installation:**
+    - **macOS:** `brew install git` or included with Xcode Command Line Tools
+    - **Windows:** Download from [git-scm.com](https://git-scm.com/)
+    - **Linux:** Use your package manager (e.g., `apt install git`)
+  </Accordion>
+</AccordionGroup>
+
+### Recommended Tools
+
+<CardGroup cols={2}>
+  <Card title="VS Code" icon="code">
+    Recommended editor with excellent Astro support and extension ecosystem
+  </Card>
+  <Card title="Astro VS Code Extension" icon="puzzle-piece">
+    Provides syntax highlighting, IntelliSense, and error checking for `.astro` files
+  </Card>
+  <Card title="Prettier Extension" icon="paint-roller">
+    Automatic code formatting on save for consistent code style
+  </Card>
+  <Card title="ESLint Extension" icon="shield-check">
+    Real-time linting and error detection in your editor
+  </Card>
+</CardGroup>
+
+## Installation Steps
+
+<Steps>
+  <Step title="Clone the repository">
+    Open your terminal and clone the Chapinismos repository to your local machine:
+    
+    ```bash
+    git clone https://github.com/abisai7/diccionario-chapin.git
+    cd diccionario-chapin
+    ```
+    
+    <Note>
+      If you plan to contribute, consider forking the repository first and cloning your fork instead:
+      ```bash
+      git clone https://github.com/YOUR_USERNAME/diccionario-chapin.git
+      ```
+    </Note>
+  </Step>
+  
+  <Step title="Install dependencies">
+    Install all required packages using your preferred package manager:
+    
+    <CodeGroup>
+      ```bash pnpm
+      pnpm install
+      ```
+      
+      ```bash npm
+      npm install
+      ```
+      
+      ```bash yarn
+      yarn install
+      ```
+    </CodeGroup>
+    
+    This will install:
+    - **Astro 5.18+** - Core framework
+    - **Tailwind CSS 4.2+** - Styling framework
+    - **TypeScript** - Type safety
+    - **ESLint & Prettier** - Code quality tools
+    - **Zod** - Schema validation
+    - And other dependencies listed in `package.json`
+    
+    <Info>
+      Installation typically takes 1-3 minutes depending on your internet connection.
+    </Info>
+  </Step>
+  
+  <Step title="Verify the installation">
+    Ensure everything installed correctly by checking the project structure:
+    
+    ```bash
+    ls -la
+    ```
+    
+    You should see:
+    - `node_modules/` directory (dependencies)
+    - `src/` directory (source code)
+    - `public/` directory (static assets)
+    - `package.json` (project configuration)
+    - `astro.config.mjs` (Astro configuration)
+    - `tsconfig.json` (TypeScript configuration)
+  </Step>
+  
+  <Step title="Start the development server">
+    Launch the local development server:
+    
+    <CodeGroup>
+      ```bash pnpm
+      pnpm run dev
+      ```
+      
+      ```bash npm
+      npm run dev
+      ```
+      
+      ```bash yarn
+      yarn dev
+      ```
+    </CodeGroup>
+    
+    You should see output similar to:
+    
+    ```
+    🚀 astro v5.18.0 started in 152ms
+    
+    ┃ Local    http://localhost:4321/
+    ┃ Network  use --host to expose
+    ```
+    
+    Open your browser and navigate to **[http://localhost:4321](http://localhost:4321)** to view the site.
+    
+    <Tip>
+      The development server supports hot module replacement (HMR), so changes you make to files will be reflected immediately in the browser without a full page reload.
+    </Tip>
+  </Step>
+  
+  <Step title="Configure your editor (Optional but recommended)">
+    If using VS Code, install the recommended extensions:
+    
+    1. Open the Command Palette (`Cmd+Shift+P` or `Ctrl+Shift+P`)
+    2. Type "Extensions: Show Recommended Extensions"
+    3. Install all workspace recommendations
+    
+    Create or update `.vscode/settings.json` in the project root:
+    
+    ```json
+    {
+      "editor.formatOnSave": true,
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": true
+      },
+      "[astro]": {
+        "editor.defaultFormatter": "astro-build.astro-vscode"
+      }
+    }
+    ```
+    
+    This enables automatic formatting and linting on save.
+  </Step>
+</Steps>
+
+## Project Configuration
+
+After installation, you may want to review or customize these configuration files:
+
+### `astro.config.mjs`
+
+Main Astro configuration including:
+- Site URL (`https://chapinismos.org`)
+- Output mode (`static`)
+- i18n settings (default locale: `es`, available: `es`, `en`)
+- Vercel adapter
+- Sitemap generation
+- Vite build optimizations
+
+```javascript astro.config.mjs
+import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
+import vercel from "@astrojs/vercel";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  site: "https://chapinismos.org",
+  output: "static",
+  adapter: vercel(),
+  i18n: {
+    defaultLocale: "es",
+    locales: ["es", "en"],
+    routing: {
+      prefixDefaultLocale: true,
+    },
+  },
+  // ... more configuration
+});
+```
+
+### `package.json`
+
+Available npm scripts:
+
+| Script | Command | Description |
+|--------|---------|-------------|
+| `dev` | `astro dev` | Start development server on port 4321 |
+| `start` | `astro dev` | Alias for `dev` |
+| `build` | `astro build` | Build for production |
+| `preview` | `astro preview` | Preview production build locally |
+| `format` | `prettier --write .` | Format all files with Prettier |
+| `format:check` | `prettier --check .` | Check formatting without modifying files |
+| `lint` | `eslint .` | Lint code with ESLint |
+| `lint:fix` | `eslint . --fix` | Auto-fix linting issues |
+
+### `src/content/config.ts`
+
+Content Collections schema defining the structure for word entries. This file uses Zod for runtime validation:
+
+```typescript src/content/config.ts
+import { defineCollection, z } from "astro:content";
+
+const wordsSchema = z.object({
+  word: z.string(),
+  meaning: z.string(),
+  examples: z.array(z.string()),
+  category: z.enum([
+    "sustantivo", "verbo", "adjetivo", "adverbio",
+    "expresión", "interjección", "modismo",
+    "noun", "verb", "adjective", "adverb",
+    "expression", "interjection", "idiom",
+  ]),
+  region: z.string().optional(),
+  synonyms: z.array(z.string()).optional(),
+  relatedWords: z.array(z.string()).optional(),
+  featured: z.boolean().optional(),
+});
+
+export const collections = {
+  "words-es": defineCollection({ type: "content", schema: wordsSchema }),
+  "words-en": defineCollection({ type: "content", schema: wordsSchema }),
+};
+```
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Port 4321 is already in use">
+    If port 4321 is occupied by another process, you can specify a different port:
+    
+    ```bash
+    pnpm run dev -- --port 3000
+    ```
+    
+    Or set the `PORT` environment variable:
+    
+    ```bash
+    PORT=3000 pnpm run dev
+    ```
+  </Accordion>
+  
+  <Accordion title="Module not found errors">
+    If you encounter "Cannot find module" errors:
+    
+    1. Delete `node_modules/` and lock files:
+       ```bash
+       rm -rf node_modules pnpm-lock.yaml
+       ```
+    
+    2. Clear package manager cache:
+       ```bash
+       pnpm store prune  # for pnpm
+       npm cache clean --force  # for npm
+       ```
+    
+    3. Reinstall dependencies:
+       ```bash
+       pnpm install
+       ```
+  </Accordion>
+  
+  <Accordion title="TypeScript errors in the editor">
+    If VS Code shows TypeScript errors:
+    
+    1. Ensure the Astro VS Code extension is installed
+    2. Restart the TypeScript server:
+       - Open Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`)
+       - Type "TypeScript: Restart TS Server"
+    3. Check that `tsconfig.json` exists in the project root
+  </Accordion>
+  
+  <Accordion title="Prettier/ESLint not working">
+    If automatic formatting or linting isn't working:
+    
+    1. Verify extensions are installed:
+       - Prettier - Code formatter
+       - ESLint
+    
+    2. Check VS Code settings (`.vscode/settings.json`)
+    
+    3. Run formatters manually to test:
+       ```bash
+       pnpm run format
+       pnpm run lint
+       ```
+  </Accordion>
+  
+  <Accordion title="Content Collection build errors">
+    If you see Zod validation errors during build:
+    
+    ```
+    [ERROR] "word" is required
+    [ERROR] "category" must be one of: sustantivo, verbo, ...
+    ```
+    
+    This means a word file in `src/content/words-es/` or `src/content/words-en/` has invalid frontmatter. Check the error message for the filename and verify all required fields are present.
+    
+    See the [Validation Schema](/content/validation-schema) page for complete field requirements.
+  </Accordion>
+</AccordionGroup>
+
+## Environment Variables
+
+Chapinismos doesn't require environment variables for local development. All configuration is done through the `astro.config.mjs` file.
+
+<Info>
+For production deployments, you may want to set:
+- `PUBLIC_UMAMI_WEBSITE_ID` - For analytics tracking (optional)
+- `PUBLIC_SITE_URL` - Override the default site URL
+</Info>
+
+## Next Steps
+
+Now that you have the project installed locally, you're ready to:
+
+<CardGroup cols={2}>
+  <Card
+    title="Add Your First Word"
+    icon="plus"
+    href="/content/adding-words"
+  >
+    Learn how to create new word entries in the dictionary
+  </Card>
+  <Card
+    title="Explore the Architecture"
+    icon="sitemap"
+    href="/architecture/project-structure"
+  >
+    Understand how the project is organized and structured
+  </Card>
+  <Card
+    title="Customize the Design"
+    icon="palette"
+    href="/customization/styling"
+  >
+    Modify colors, fonts, and layouts to match your preferences
+  </Card>
+  <Card
+    title="Development Workflow"
+    icon="code"
+    href="/development/local-setup"
+  >
+    Learn about hot reload, debugging, and development tools
+  </Card>
+</CardGroup>
+
+<Note>
+Having trouble? Check the [GitHub Issues](https://github.com/abisai7/diccionario-chapin/issues) page or open a new issue for help.
+</Note>

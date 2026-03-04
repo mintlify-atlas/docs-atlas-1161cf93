@@ -1,0 +1,430 @@
+---
+title: 'Words Schema'
+description: 'Content collection schema for Guatemalan words and expressions in Chapinismos'
+---
+
+# Words Schema
+
+The words schema defines the structure for all Guatemalan slang entries in the Chapinismos dictionary. It uses Zod for runtime validation and TypeScript type inference.
+
+## Schema Definition
+
+```typescript
+import { defineCollection, z } from "astro:content";
+
+const wordsSchema = z.object({
+  word: z.string(),
+  meaning: z.string(),
+  examples: z.array(z.string()),
+  category: z.enum([
+    "sustantivo", "noun",
+    "verbo", "verb",
+    "adjetivo", "adjective",
+    "adverbio", "adverb",
+    "expresión", "expression",
+    "interjección", "interjection",
+    "modismo", "idiom",
+  ]),
+  region: z.string().optional(),
+  synonyms: z.array(z.string()).optional(),
+  relatedWords: z.array(z.string()).optional(),
+  featured: z.boolean().optional(),
+});
+```
+
+## Collections
+
+Two collections use this schema:
+- `words-es` - Spanish language entries
+- `words-en` - English language entries
+
+```typescript
+export const collections = {
+  "words-es": defineCollection({ type: "content", schema: wordsSchema }),
+  "words-en": defineCollection({ type: "content", schema: wordsSchema }),
+};
+```
+
+---
+
+## Fields
+
+### word
+
+<ParamField path="word" type="string" required>
+  The Guatemalan word or expression being defined.
+  
+  **Examples:**
+  - `"Chucho"`
+  - `"A huevo"`
+  - `"Está cabrón"`
+  - `"Puchica"`
+</ParamField>
+
+### meaning
+
+<ParamField path="meaning" type="string" required>
+  The definition or explanation of the word's meaning in the target language.
+  
+  **Spanish example:**
+  ```yaml
+  meaning: "Perro, especialmente uno callejero o de raza mestiza"
+  ```
+  
+  **English example:**
+  ```yaml
+  meaning: "Dog, especially a street dog or mixed breed"
+  ```
+</ParamField>
+
+### examples
+
+<ParamField path="examples" type="string[]" required>
+  Array of example sentences showing the word used in context. Must contain at least one example.
+  
+  **Usage:**
+  ```yaml
+  examples:
+    - "Mirá ese chucho que anda por ahí"
+    - "Mi chucho se llama Firulais"
+  ```
+</ParamField>
+
+### category
+
+<ParamField path="category" type="enum" required>
+  Grammatical category of the word. Accepts both Spanish and English category names.
+  
+  **Accepted values:**
+  - `"sustantivo"` / `"noun"` - Nouns
+  - `"verbo"` / `"verb"` - Verbs
+  - `"adjetivo"` / `"adjective"` - Adjectives
+  - `"adverbio"` / `"adverb"` - Adverbs
+  - `"expresión"` / `"expression"` - Expressions/phrases
+  - `"interjección"` / `"interjection"` - Interjections
+  - `"modismo"` / `"idiom"` - Idioms
+</ParamField>
+
+<Info>
+Categories have associated colors defined in `@/utils/categoryColors.ts` for visual consistency across the app.
+</Info>
+
+### region
+
+<ParamField path="region" type="string" default="undefined">
+  Optional field specifying the region or department of Guatemala where the word is primarily used.
+  
+  **Examples:**
+  ```yaml
+  region: "Guatemala City"
+  region: "Antigua"
+  region: "Quetzaltenango"
+  region: "Costa Sur"
+  ```
+</ParamField>
+
+### synonyms
+
+<ParamField path="synonyms" type="string[]" default="undefined">
+  Optional array of synonymous words or expressions.
+  
+  **Usage:**
+  ```yaml
+  synonyms:
+    - "can"
+    - "lomito"
+    - "firulais"
+  ```
+</ParamField>
+
+### relatedWords
+
+<ParamField path="relatedWords" type="string[]" default="undefined">
+  Optional array of semantically related words that aren't direct synonyms.
+  
+  **Usage:**
+  ```yaml
+  relatedWords:
+    - "gato"
+    - "mascota"
+    - "animal"
+  ```
+</ParamField>
+
+### featured
+
+<ParamField path="featured" type="boolean" default="false">
+  Whether this word should appear in the "Featured Words" section on the homepage.
+  
+  **Usage:**
+  ```yaml
+  featured: true
+  ```
+</ParamField>
+
+---
+
+## Complete Example
+
+<CodeGroup>
+
+```yaml Spanish Entry (words-es)
+---
+word: "Chucho"
+meaning: "Perro, especialmente uno callejero o de raza mestiza. Es una forma cariñosa y común de referirse a los perros en Guatemala."
+examples:
+  - "Mirá ese chucho que anda por ahí"
+  - "Mi chucho se llama Firulais"
+  - "Ese chucho siempre me ladra cuando paso"
+category: "sustantivo"
+region: "Nacional"
+synonyms:
+  - "can"
+  - "lomito"
+  - "firulais"
+relatedWords:
+  - "gato"
+  - "mascota"
+featured: true
+---
+
+Contenido adicional sobre la palabra (opcional)
+```
+
+```yaml English Entry (words-en)
+---
+word: "Chucho"
+meaning: "Dog, especially a street dog or mixed breed. It's an affectionate and common way to refer to dogs in Guatemala."
+examples:
+  - "Look at that dog walking around there"
+  - "My dog's name is Firulais"
+  - "That dog always barks at me when I pass by"
+category: "noun"
+region: "National"
+synonyms:
+  - "mutt"
+  - "pooch"
+  - "doggo"
+relatedWords:
+  - "cat"
+  - "pet"
+featured: true
+---
+
+Additional content about the word (optional)
+```
+
+```yaml Expression Example
+---
+word: "A huevo"
+meaning: "Expresión de afirmación, entusiasmo o acuerdo. Equivalente a 'claro que sí' o 'por supuesto'."
+examples:
+  - "¿Vas a la fiesta? ¡A huevo!"
+  - "A huevo que voy, no me la pierdo"
+category: "expresión"
+synonyms:
+  - "simón"
+  - "claro"
+  - "obvio"
+featured: true
+---
+```
+
+</CodeGroup>
+
+---
+
+## TypeScript Types
+
+When using the schema in TypeScript, Astro automatically infers types:
+
+```typescript
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+// Inferred type from schema
+type WordEntry = CollectionEntry<'words-es'>;
+
+// Access to data fields
+interface WordData {
+  word: string;
+  meaning: string;
+  examples: string[];
+  category: "sustantivo" | "verbo" | "adjetivo" | "adverbio" | 
+            "expresión" | "interjección" | "modismo" |
+            "noun" | "verb" | "adjective" | "adverb" | 
+            "expression" | "interjection" | "idiom";
+  region?: string;
+  synonyms?: string[];
+  relatedWords?: string[];
+  featured?: boolean;
+}
+
+// Usage in component
+const allWords = await getCollection('words-es');
+const word = allWords[0].data; // Type: WordData
+```
+
+---
+
+## Querying Words
+
+<CodeGroup>
+
+```typescript Get All Words
+import { getCollection } from 'astro:content';
+
+const wordsEs = await getCollection('words-es');
+const wordsEn = await getCollection('words-en');
+```
+
+```typescript Get Featured Words
+import { getCollection } from 'astro:content';
+
+const featured = await getCollection('words-es', ({ data }) => {
+  return data.featured === true;
+});
+```
+
+```typescript Get Words by Category
+import { getCollection } from 'astro:content';
+
+const nouns = await getCollection('words-es', ({ data }) => {
+  return data.category === 'sustantivo';
+});
+
+const expressions = await getCollection('words-es', ({ data }) => {
+  return data.category === 'expresión';
+});
+```
+
+```typescript Get Words with Synonyms
+import { getCollection } from 'astro:content';
+
+const wordsWithSynonyms = await getCollection('words-es', ({ data }) => {
+  return data.synonyms && data.synonyms.length > 0;
+});
+```
+
+```typescript Get Words by Region
+import { getCollection } from 'astro:content';
+
+const guatemalaCityWords = await getCollection('words-es', ({ data }) => {
+  return data.region === 'Guatemala City';
+});
+```
+
+</CodeGroup>
+
+---
+
+## File Structure
+
+Content files should be placed in:
+- `src/content/words-es/*.md` - Spanish entries
+- `src/content/words-en/*.md` - English entries
+
+```
+src/content/
+├── words-es/
+│   ├── chucho.md
+│   ├── a-huevo.md
+│   ├── chapin.md
+│   └── ...
+└── words-en/
+    ├── chucho.md
+    ├── a-huevo.md
+    ├── chapin.md
+    └── ...
+```
+
+<Note>
+Astro automatically generates slugs from file names. For example, `chucho.md` becomes accessible at `/palabras/chucho/`
+</Note>
+
+---
+
+## Validation
+
+The schema provides automatic validation:
+
+<CodeGroup>
+
+```yaml Valid Entry
+---
+word: "Puchica"
+meaning: "Interjección de sorpresa"
+examples:
+  - "¡Puchica qué calor!"
+category: "interjección"
+---
+```
+
+```yaml Invalid - Missing Required Field
+---
+word: "Puchica"
+meaning: "Interjección de sorpresa"
+# ❌ Error: missing required field 'examples'
+category: "interjección"
+---
+```
+
+```yaml Invalid - Wrong Category
+---
+word: "Puchica"
+meaning: "Interjección de sorpresa"
+examples:
+  - "¡Puchica qué calor!"
+category: "invalid-category"  # ❌ Error: not in enum
+---
+```
+
+```yaml Invalid - Wrong Type
+---
+word: "Puchica"
+meaning: "Interjección de sorpresa"
+examples: "Not an array"  # ❌ Error: expected array
+category: "interjección"
+---
+```
+
+</CodeGroup>
+
+---
+
+## Related Utilities
+
+- **Category Colors**: `@/utils/categoryColors` - Get colors for category badges
+- **Slug Generation**: `@/utils/slug` - Generate URL-safe slugs from words
+- **i18n**: `@/utils/i18n` - Translation utilities for multilingual content
+
+## Schema Reference
+
+Location: `src/content/config.ts`
+
+```typescript
+import { defineCollection, z } from "astro:content";
+
+const wordsSchema = z.object({
+  word: z.string(),
+  meaning: z.string(),
+  examples: z.array(z.string()),
+  category: z.enum([
+    "sustantivo", "noun",
+    "verbo", "verb",
+    "adjetivo", "adjective",
+    "adverbio", "adverb",
+    "expresión", "expression",
+    "interjección", "interjection",
+    "modismo", "idiom",
+  ]),
+  region: z.string().optional(),
+  synonyms: z.array(z.string()).optional(),
+  relatedWords: z.array(z.string()).optional(),
+  featured: z.boolean().optional(),
+});
+
+export const collections = {
+  "words-es": defineCollection({ type: "content", schema: wordsSchema }),
+  "words-en": defineCollection({ type: "content", schema: wordsSchema }),
+};
+```

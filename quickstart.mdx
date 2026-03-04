@@ -1,80 +1,265 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Quick Start"
+description: "Get Chapinismos running locally in under 5 minutes"
 ---
 
-## Get started in three steps
+Get your local development environment set up and add your first Guatemalan slang word to the dictionary.
 
-Get your documentation site running locally and make your first customization.
+## Prerequisites
 
-### Step 1: Set up your local environment
+Before you begin, ensure you have:
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
+- **Node.js 18+** installed on your system
+- **npm, pnpm, or yarn** package manager
+- **Git** for version control
+
+<Tip>
+  For detailed installation instructions, see the [Installation Guide](/installation).
+</Tip>
+
+## Getting Started
+
+<Steps>
+  <Step title="Clone the repository">
+    Open your terminal and clone the Chapinismos repository:
     
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
+    ```bash
+    git clone https://github.com/abisai7/diccionario-chapin.git
+    cd diccionario-chapin
+    ```
+  </Step>
+  
+  <Step title="Install dependencies">
+    Install all required packages:
     
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
+    <CodeGroup>
+    ```bash pnpm
+    pnpm install
+    ```
     
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    ```bash npm
+    npm install
+    ```
+    
+    ```bash yarn
+    yarn install
+    ```
+    </CodeGroup>
+    
+    This installs Astro, Tailwind CSS, TypeScript, and all other dependencies.
+  </Step>
+  
+  <Step title="Start the development server">
+    Launch the local development server:
+    
+    <CodeGroup>
+    ```bash pnpm
+    pnpm run dev
+    ```
+    
+    ```bash npm
+    npm run dev
+    ```
+    
+    ```bash yarn
+    yarn dev
+    ```
+    </CodeGroup>
+    
+    Open your browser to **[http://localhost:4321](http://localhost:4321)** to see your site running.
+    
+    <Note>
+      The dev server supports hot module replacement (HMR), so your changes will appear instantly in the browser.
+    </Note>
+  </Step>
+  
+  <Step title="Add your first word">
+    Create a new file in `src/content/words-es/` with a Guatemalan slang word:
+    
+    **File:** `src/content/words-es/chilero.md`
+    
+    ```markdown
+    ---
+    word: "Chilero"
+    meaning: "Algo muy bueno, genial, excelente."
+    examples:
+      - "¡Qué chilero tu carro nuevo!"
+      - "La fiesta estuvo bien chilera."
+      - "Ese concierto va a estar chilero."
+    category: "adjetivo"
+    region: "Guatemala"
+    featured: true
+    ---
+    ```
+    
+    Create the English version in `src/content/words-en/chilero.md`:
+    
+    ```markdown
+    ---
+    word: "Chilero"
+    meaning: "Something very good, cool, excellent."
+    examples:
+      - "Your new car is so chilero!"
+      - "The party was really chilero."
+      - "That concert is going to be chilero."
+    category: "adjective"
+    region: "Guatemala"
+    featured: true
+    ---
+    ```
+    
+    <Warning>
+      The filename must be the same in both `words-es/` and `words-en/` directories (e.g., `chilero.md`).
+    </Warning>
+  </Step>
+  
+  <Step title="View your new word">
+    Your new word will automatically appear on the homepage (if `featured: true`) and in the word index at:
+    
+    - **Spanish:** [http://localhost:4321/es/palabras/chilero](http://localhost:4321/es/palabras/chilero)
+    - **English:** [http://localhost:4321/en/palabras/chilero](http://localhost:4321/en/palabras/chilero)
+    
+    The development server will hot-reload and show your changes immediately.
+  </Step>
+</Steps>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+## What Just Happened?
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+You've successfully:
 
-### Step 3: Go live
+✅ Set up a local Astro development environment  
+✅ Installed all dependencies including Tailwind CSS  
+✅ Started the development server with HMR  
+✅ Created a bilingual word entry using Content Collections  
+✅ Validated your content with Zod schemas  
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+## Next Steps
 
-## Next steps
-
-Now that you have your docs running, explore these key features:
+Now that you have Chapinismos running locally, explore these topics:
 
 <CardGroup cols={2}>
+  <Card
+    title="Add More Words"
+    icon="plus"
+    href="/content/adding-words"
+  >
+    Learn the complete workflow for adding words, including validation and best practices.
+  </Card>
+  
+  <Card
+    title="Content Collections"
+    icon="folder-open"
+    href="/content/content-collections"
+  >
+    Understand how Astro Content Collections work and how to query word data.
+  </Card>
+  
+  <Card
+    title="Customize Styling"
+    icon="palette"
+    href="/customization/styling"
+  >
+    Modify colors, fonts, and design tokens to match your preferences.
+  </Card>
+  
+  <Card
+    title="Project Structure"
+    icon="sitemap"
+    href="/architecture/project-structure"
+  >
+    Explore the codebase organization and understand where everything lives.
+  </Card>
+  
+  <Card
+    title="Internationalization"
+    icon="globe"
+    href="/features/internationalization"
+  >
+    Learn how the bilingual system works and how to add more languages.
+  </Card>
+  
+  <Card
+    title="Build & Deploy"
+    icon="rocket"
+    href="/development/building-and-deployment"
+  >
+    Build for production and deploy to Vercel, Netlify, or other platforms.
+  </Card>
+</CardGroup>
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+## Common Development Commands
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+Here are the npm scripts you'll use frequently:
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server on port 4321 |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview production build locally |
+| `npm run format` | Format all files with Prettier |
+| `npm run lint` | Lint code with ESLint |
+| `npm run lint:fix` | Auto-fix linting issues |
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
+## Troubleshooting
 
+<AccordionGroup>
+  <Accordion title="Port 4321 is already in use">
+    If another process is using port 4321, you can specify a different port:
+    
+    ```bash
+    npm run dev -- --port 3000
+    ```
+  </Accordion>
+  
+  <Accordion title="Zod validation errors">
+    If you see validation errors like `"word" is required`, check that your word file has all required frontmatter fields:
+    
+    - `word` (string)
+    - `meaning` (string)
+    - `examples` (array of strings)
+    - `category` (valid enum value)
+    
+    See the [Validation Schema](/content/validation-schema) page for complete requirements.
+  </Accordion>
+  
+  <Accordion title="Changes not appearing">
+    If your changes aren't showing up:
+    
+    1. Check the terminal for build errors
+    2. Try refreshing the browser with Cmd+Shift+R (Mac) or Ctrl+Shift+R (Windows)
+    3. Restart the dev server
+  </Accordion>
+  
+  <Accordion title="Module not found errors">
+    If you see module errors:
+    
+    ```bash
+    rm -rf node_modules package-lock.json
+    npm install
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Need Help?
+
+<CardGroup cols={2}>
+  <Card
+    title="View GitHub Repository"
+    icon="github"
+    href="https://github.com/abisai7/diccionario-chapin"
+  >
+    Browse the source code and open issues
+  </Card>
+  
+  <Card
+    title="Contributing Guide"
+    icon="code-pull-request"
+    href="/contributing/getting-started"
+  >
+    Learn how to contribute to the project
+  </Card>
 </CardGroup>
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  For a more detailed setup guide, see the [Installation](/installation) page.
 </Note>
